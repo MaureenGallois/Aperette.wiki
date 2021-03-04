@@ -21,13 +21,42 @@ class TestAperette(TestCase):
 Ici, le but est de vérifier si l'assertion (assertEqual) le premier élément entré en paramètre est bien égal au second paramètre. Dans notre cas, le `.upper` va mettre en majuscule la chaîne de caractère, et donc bien retourner le second paramètre. 
 Pour vérifier si le test est correct, on peut le voir dans le terminal :
 
-![image1](/Users/maureengallois/Desktop/Capture d’écran 2021-03-04 à 15.38.33.png) 
+```
+System check identified 1 issue (0 silenced).
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.003s
+
+OK
+Destroying test database for alias 'default'...
+```
 
 Le test est donc bien passé.
 
 Regardons ce qu'il se passe si, en revanche, les éléments ne sont pas égaux :
 
-/Users/maureengallois/Desktop/Capture d’écran 2021-03-04 à 15.40.22.png
+```
+System check identified 1 issue (0 silenced).
+F
+======================================================================
+FAIL: test_upper (tests.test.Test)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/maureengallois/Epsi/Projet_Web/aperette/tests/test.py", line 5, in test_upper
+    self.assertEqual('test'.upper(), 'TEsT')
+AssertionError: 'TEST' != 'TEsT'
+- TEST
+?   ^
++ TEsT
+?   ^
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.004s
+
+FAILED (failures=1)
+
+``
 
 Il faudra donc corriger le test en conséquence.
 
@@ -51,10 +80,7 @@ Placez-vous dans un terminal, à l'endroit où se situe votre `manage.py`, afin 
 `python manage.py test [nom du dossier qui contient les tests].[nom du fichier à tester]`
 
       Cette commande permet de seulement lancer un seul fichier. Il est possible de ne renseigner que le nom du dossier, pour tout exécuter d'un coup, mais il est également possible d'être plus précis. 
-Si on prend notre classe(Test) et méthode du début, qui se trouve dans le chemin suivant: 
-![](/Users/maureengallois/Desktop/Capture d’écran 2021-03-04 à 15.55.46.png)
-
-Comme commande dans le terminal nous aurons donc: 
+Si on prend notre classe(Test) et méthode du début, nous aurons donc comme commande dans le terminal: 
 `python manage.py test tests.test.Test.test_upper`
 
 Cela sert dans le cas où on ne veut pas retester toutes les méthodes d'une classe.
