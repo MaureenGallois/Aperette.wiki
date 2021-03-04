@@ -56,7 +56,7 @@ Ran 1 test in 0.004s
 
 FAILED (failures=1)
 
-``
+```
 
 Il faudra donc corriger le test en conséquence.
 
