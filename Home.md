@@ -21,7 +21,7 @@ class TestAperette(TestCase):
 Ici, le but est de vérifier si l'assertion (assertEqual) le premier élément entré en paramètre est bien égal au second paramètre. Dans notre cas, le `.upper` va mettre en majuscule la chaîne de caractère, et donc bien retourner le second paramètre. 
 Pour vérifier si le test est correct, on peut le voir dans le terminal :
 
-![](/Users/maureengallois/Desktop/Capture d’écran 2021-03-04 à 15.38.33.png) 
+![image1](/Users/maureengallois/Desktop/Capture d’écran 2021-03-04 à 15.38.33.png) 
 
 Le test est donc bien passé.
 
@@ -34,9 +34,7 @@ Il faudra donc corriger le test en conséquence.
 # Pour créer et lancer des tests
 
 ## Création
-Pour créer des tests, il est conseillé de créer (à la racine du projet) un répertoire que vous nommerez comme vous le souhaitez (ici dans cet exemple, le répertoire est nommé `tests`) :
-
-![](/Users/maureengallois/Desktop/Capture d’écran 2021-03-04 à 15.44.38.png)
+Pour créer des tests, il est conseillé de créer (à la racine du projet) un répertoire que vous nommerez comme vous le souhaitez (ici dans cet exemple, le répertoire est nommé `tests`)
 
 Ensuite, créer un ou plusieurs fichiers (dans le répertoire `tests`) commençant par `test_(nom).py`, avec (nom) le nom de la table que vous souhaiter tester.
 (Par exemple, si vous possédez plusieurs tables comme Test1 et Test2, il est recommandé de créer deux fichiers différents: 
