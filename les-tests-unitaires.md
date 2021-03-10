@@ -86,3 +86,34 @@ Si on prend notre classe(Test) et méthode du début, nous aurons donc comme com
 Cela sert dans le cas où on ne veut pas retester toutes les méthodes d'une classe.
 
 
+# Application à notre cas
+Nous avons choisi de ne tester pour le moment qu'un élément dans chaque, à savoir si le nom que l'on entre dans l'objet est un string ou non.
+Pour ce faire, voici un exemple avec une classe toute simple : Catégorie.
+```
+class CategorieTest(TestCase):
+   def setUp(self):
+      Categorie.objects.create(nom="petit four")
+
+   def str_categorie(self):
+      categorie = Categorie.objects.get(nom="petit four")
+      self.assertEquals(categorie.nom,str(categorie.nom))
+```
+Analysons ce test ensemble. La méthode setUp nous permet de créer un objet dans la base de données de test, afin de l'exploiter pour notre test. La méthode sur_categorie va donc récupérer l'objet que l'on vient de créer dans la méthode setUp, et vérifier si nous avions bien une égalité entre les parties gauche et droite.
+
+Prenons maintenant une classe avec un many to many Field.
+```
+class AperetteTest(TestCase):
+   def setUp(self):
+      aperetteCreate = Aperette.objects.create(nom="mini quiches",photo="",recette=False,proportions=1,alcoolAssocie="rum")
+      categories = aperetteCreate.categories.create(nom="petit four")
+
+   def str_aperette(self):
+      aperette = Aperette.objects.get(nom="mini quiches")
+      self.assertEquals(aperette.nom,str(aperette.nom))
+```
+Ici, l'élément complexe était d'insérer une catégorie qui est donc un many to many.
+Pour ce faire, dans le setUp, nous avons dans un premier temps créé l'objet Aperette, puis créer la catégorie à part. Cela permet donc d'ajouter une catégorie à l'objet Aperette.
+si vous vous demandez pourquoi on ne l'ajoute pas directement dans l'objet, je vous laisse essayer par vous même ;)
+Mais tout simplement c'est parce que l'on ne peut pas ajouter une foreign key directement dans l'objet.
+Le reste du code est le même que pour catégorie.
+
